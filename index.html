@@ -58,7 +58,7 @@
       type="image/webp"
     />
     <link rel="stylesheet" href="./pico.min.css" />
-    <link rel="stylesheet" href="./index.css?v=4" />
+    <link rel="stylesheet" href="./index.css?v=5" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -386,18 +386,6 @@
     <footer class="container">
       <p>
         <a id="contact-link" href="#contact">Contact</a>
-        <span id="copy-email-sep" class="sep" aria-hidden="true" hidden
-          >&middot;</span
-        >
-        <button
-          type="button"
-          id="copy-email"
-          class="footer-action"
-          aria-live="polite"
-          hidden
-        >
-          Copy email
-        </button>
       </p>
       <p class="footer-meta">Dylonious &middot; Seattle, WA</p>
     </footer>
@@ -439,14 +427,11 @@
         }
 
         const link = document.getElementById("contact-link");
-        const copyBtn = document.getElementById("copy-email");
-        const copySep = document.getElementById("copy-email-sep");
-        const decode = () =>
-          ["enossubnalyd", "moc.liamg"]
-            .map((part) => part.split("").reverse().join(""))
-            .join("@");
-
         if (link) {
+          const decode = () =>
+            ["enossubnalyd", "moc.liamg"]
+              .map((part) => part.split("").reverse().join(""))
+              .join("@");
           const hydrate = () => {
             if (link.dataset.ready) return;
             link.href = "mailto:" + decode();
@@ -465,43 +450,6 @@
               hydrate();
               window.location.href = link.href;
             }
-          });
-        }
-
-        if (copyBtn && copySep) {
-          copySep.hidden = false;
-          copyBtn.hidden = false;
-          let resetTimer;
-          copyBtn.addEventListener("click", async () => {
-            const email = decode();
-            let copied = false;
-            try {
-              if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(email);
-                copied = true;
-              }
-            } catch {
-              copied = false;
-            }
-            if (!copied) {
-              const input = document.createElement("textarea");
-              input.value = email;
-              input.setAttribute("readonly", "");
-              input.style.position = "fixed";
-              input.style.opacity = "0";
-              document.body.appendChild(input);
-              input.select();
-              try {
-                copied = document.execCommand("copy");
-              } finally {
-                document.body.removeChild(input);
-              }
-            }
-            clearTimeout(resetTimer);
-            copyBtn.textContent = copied ? "Copied!" : email;
-            resetTimer = setTimeout(() => {
-              copyBtn.textContent = "Copy email";
-            }, 2200);
           });
         }
       })();
