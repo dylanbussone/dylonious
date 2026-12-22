@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e1319" />
     <meta
       name="keywords"
       content="Dylonious, WAAV, Dylan Bussone, Music, Neo-Soul, Chillhop, Guitar, Producer, Seattle, WA"
@@ -14,6 +15,7 @@
       name="description"
       content="Dylonious (Dylan Bussone) — neo-soul guitar and chillhop beats from Seattle, WA."
     />
+    <link rel="canonical" href="https://dylonious.com/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -44,6 +46,17 @@
     />
 
     <link rel="icon" href="./images/favicon.png" type="image/png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./images/apple-touch-icon.png"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./images/road.webp"
+      type="image/webp"
+    />
     <link rel="stylesheet" href="./pico.min.css" />
     <link rel="stylesheet" href="./index.css?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,6 +65,29 @@
       href="https://fonts.googleapis.com/css2?family=Sansation:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "Dylonious",
+        "alternateName": "Dylan Bussone",
+        "description": "Neo-soul guitar and chillhop beats from Seattle, WA.",
+        "url": "https://dylonious.com/",
+        "image": "https://dylonious.com/images/og-image.jpg",
+        "genre": ["Neo-Soul", "Chillhop", "Instrumental Hip-Hop"],
+        "foundingLocation": {
+          "@type": "Place",
+          "name": "Seattle, WA"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@dylonious",
+          "https://open.spotify.com/artist/1Op9vSnBgavICOjzdFpM3X",
+          "https://music.apple.com/us/artist/dylonious/964246683",
+          "https://www.instagram.com/dylonious.music",
+          "https://www.tiktok.com/@dylonious.music"
+        ]
+      }
+    </script>
   </head>
   <body>
     <header>
@@ -201,10 +237,8 @@
               class="spotify-iframe"
               width="100%"
               height="152"
-              frameborder="0"
               allowfullscreen
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
             ></iframe>
 
             <iframe
@@ -213,10 +247,8 @@
               class="spotify-iframe"
               width="100%"
               height="152"
-              frameborder="0"
               allowfullscreen
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
             ></iframe>
           </div>
 
@@ -247,19 +279,51 @@
       </section>
 
       <!-- Video -->
-      <section id="video">
-        <div class="video-container">
-          <iframe
-            width="560"
-            height="315"
-            src="https://www.youtube.com/embed/ps4YC2kpfQY"
-            title="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
+      <section id="video" aria-label="Featured video">
+        <div
+          class="video-container"
+          data-youtube-id="ps4YC2kpfQY"
+          data-youtube-title="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
+        >
+          <button
+            type="button"
+            class="video-facade"
+            aria-label="Play video: A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
+          >
+            <picture>
+              <source
+                type="image/webp"
+                srcset="https://i.ytimg.com/vi_webp/ps4YC2kpfQY/maxresdefault.webp"
+              />
+              <img
+                src="https://i.ytimg.com/vi/ps4YC2kpfQY/maxresdefault.jpg"
+                alt="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <span class="video-play" aria-hidden="true">
+              <svg viewBox="0 0 68 48" width="68" height="48">
+                <path
+                  class="video-play-bg"
+                  d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+                />
+                <path d="M45 24 27 14v20z" fill="#fff" />
+              </svg>
+            </span>
+          </button>
+          <noscript>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/ps4YC2kpfQY"
+              title="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </noscript>
         </div>
       </section>
 
@@ -282,7 +346,6 @@
               class="spotify-iframe"
               width="100%"
               height="152"
-              frameborder="0"
               allowfullscreen
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
@@ -294,7 +357,6 @@
               class="spotify-iframe"
               width="100%"
               height="152"
-              frameborder="0"
               allowfullscreen
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
@@ -324,36 +386,124 @@
     <footer class="container">
       <p>
         <a id="contact-link" href="#contact">Contact</a>
+        <span id="copy-email-sep" class="sep" aria-hidden="true" hidden
+          >&middot;</span
+        >
+        <button
+          type="button"
+          id="copy-email"
+          class="footer-action"
+          aria-live="polite"
+          hidden
+        >
+          Copy email
+        </button>
       </p>
       <p class="footer-meta">Dylonious &middot; Seattle, WA</p>
     </footer>
 
     <script>
       (() => {
+        const videoContainer = document.querySelector("[data-youtube-id]");
+        const facade = videoContainer?.querySelector(".video-facade");
+        if (videoContainer && facade) {
+          let warmed = false;
+          const warm = () => {
+            if (warmed) return;
+            warmed = true;
+            for (const href of [
+              "https://www.youtube-nocookie.com",
+              "https://www.google.com",
+            ]) {
+              const link = document.createElement("link");
+              link.rel = "preconnect";
+              link.href = href;
+              document.head.appendChild(link);
+            }
+          };
+          facade.addEventListener("pointerenter", warm, { once: true });
+          facade.addEventListener("focus", warm, { once: true });
+          facade.addEventListener("click", () => {
+            const id = videoContainer.dataset.youtubeId;
+            const title = videoContainer.dataset.youtubeTitle || "YouTube video";
+            const iframe = document.createElement("iframe");
+            iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+            iframe.title = title;
+            iframe.allow =
+              "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.allowFullscreen = true;
+            videoContainer.replaceChildren(iframe);
+            iframe.focus();
+          });
+        }
+
         const link = document.getElementById("contact-link");
-        if (!link) return;
+        const copyBtn = document.getElementById("copy-email");
+        const copySep = document.getElementById("copy-email-sep");
         const decode = () =>
           ["enossubnalyd", "moc.liamg"]
             .map((part) => part.split("").reverse().join(""))
             .join("@");
-        const hydrate = () => {
-          if (link.dataset.ready) return;
-          link.href = "mailto:" + decode();
-          link.dataset.ready = "1";
-        };
-        link.addEventListener("pointerenter", hydrate, { once: true });
-        link.addEventListener("focus", hydrate, { once: true });
-        link.addEventListener("touchstart", hydrate, {
-          once: true,
-          passive: true,
-        });
-        link.addEventListener("click", (event) => {
-          if (!link.dataset.ready) {
-            event.preventDefault();
-            hydrate();
-            window.location.href = link.href;
+
+        if (link) {
+          const hydrate = () => {
+            if (link.dataset.ready) return;
+            link.href = "mailto:" + decode();
+            link.dataset.ready = "1";
+          };
+          for (const eventName of ["pointerenter", "focus", "contextmenu"]) {
+            link.addEventListener(eventName, hydrate, { once: true });
           }
-        });
+          link.addEventListener("touchstart", hydrate, {
+            once: true,
+            passive: true,
+          });
+          link.addEventListener("click", (event) => {
+            if (!link.dataset.ready) {
+              event.preventDefault();
+              hydrate();
+              window.location.href = link.href;
+            }
+          });
+        }
+
+        if (copyBtn && copySep) {
+          copySep.hidden = false;
+          copyBtn.hidden = false;
+          let resetTimer;
+          copyBtn.addEventListener("click", async () => {
+            const email = decode();
+            let copied = false;
+            try {
+              if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(email);
+                copied = true;
+              }
+            } catch {
+              copied = false;
+            }
+            if (!copied) {
+              const input = document.createElement("textarea");
+              input.value = email;
+              input.setAttribute("readonly", "");
+              input.style.position = "fixed";
+              input.style.opacity = "0";
+              document.body.appendChild(input);
+              input.select();
+              try {
+                copied = document.execCommand("copy");
+              } finally {
+                document.body.removeChild(input);
+              }
+            }
+            clearTimeout(resetTimer);
+            copyBtn.textContent = copied ? "Copied!" : email;
+            resetTimer = setTimeout(() => {
+              copyBtn.textContent = "Copy email";
+            }, 2200);
+          });
+        }
       })();
     </script>
   </body>
