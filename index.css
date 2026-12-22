@@ -1,54 +1,191 @@
-body,
-div,
-p,
-span,
-h1,
-h2,
-h3,
-h4,
-a {
-  font-family: "Sansation", sans-serif;
+:root {
+  --pico-font-family: "Sansation", sans-serif;
+}
+
+html {
+  background-color: #0e1319;
 }
 
 body {
-  background-image: url(/images/road.webp);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(11, 15, 21, 0.28),
+      rgba(11, 15, 21, 0.58)
+    ),
+    url(./images/road.webp);
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
-  min-height: 100vh;
+}
+
+header > nav.container,
+main.container,
+footer.container {
+  max-width: 860px;
+  padding-inline: var(--pico-spacing);
 }
 
 body > header {
   position: sticky;
   top: 0;
-  z-index: 1;
-  overflow: hidden;
+  z-index: 10;
   padding: 0;
-  background: rgba(19, 23, 31, 0.84);
+  background: rgba(16, 20, 27, 0.86);
   backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
   nav {
-    padding: 0 calc(2 * var(--pico-nav-element-spacing-horizontal));
+    padding-block: 0.65rem;
+    align-items: center;
+    gap: 0.75rem;
   }
+
+  nav ul,
+  nav ul:first-of-type,
+  nav ul:last-of-type {
+    margin: 0;
+    padding: 0;
+  }
+
+  nav li {
+    padding: 0;
+  }
+
+  nav li a {
+    margin: 0;
+    padding: 0;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .social-links {
+    gap: 0.2rem;
+  }
+}
+
+.social-icon a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  opacity: 0.82;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+
+.social-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+main.container {
+  padding-top: 2.5rem;
+  padding-bottom: 1rem;
 }
 
 main > section {
-  &#dylonious {
-    margin-top: calc(5rem - var(--pico-block-spacing-vertical));
-  }
-  &#waav {
-    margin-top: 5rem;
-  }
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 4.5rem;
 }
 
 section > article {
-  border-radius: 6px;
+  margin-bottom: 0;
+  border-radius: 10px;
+  background: rgba(17, 21, 29, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+hgroup {
+  margin-bottom: 1.25rem;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.35rem;
+  }
+
+  > :not(:first-child):last-child {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}
+
+.spotify-iframe-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+
+  iframe.spotify-iframe {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+  }
+}
+
+.listen-links {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--pico-muted-color);
+
+  span:first-child {
+    margin-right: 0.35rem;
+  }
+
+  .sep {
+    margin: 0 0.3rem;
+    opacity: 0.6;
+  }
+
+  a {
+    color: var(--pico-contrast);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    transition: text-decoration-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: currentColor;
+    }
+  }
 }
 
 .video-container {
   position: relative;
   padding-bottom: 56.25%; /* 16:9 */
   height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 
   iframe {
     position: absolute;
@@ -56,25 +193,53 @@ section > article {
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 6px;
   }
 }
 
-.spotify-iframe-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-
-  iframe.spotify-iframe {
-    flex: 1;
-  }
-}
-
-hgroup > :not(:first-child):last-child {
+footer.container {
+  padding: 1.5rem var(--pico-spacing) 3rem;
+  text-align: center;
   font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+
+  p {
+    margin-bottom: 0.35rem;
+  }
+
+  a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: #ffffff;
+    }
+  }
+
+  .footer-meta {
+    font-size: 0.8rem;
+    opacity: 0.65;
+    margin-bottom: 0;
+  }
 }
 
-.social-icon svg {
-  max-width: 28px;
-  max-height: 28px;
+@media (max-width: 480px) {
+  body > header .social-links {
+    gap: 0.1rem;
+  }
+
+  .social-icon a {
+    padding: 0.35rem;
+  }
+
+  .social-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  main.container {
+    padding-top: 1.5rem;
+  }
 }
