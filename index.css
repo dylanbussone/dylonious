@@ -43,6 +43,7 @@ body > header {
   z-index: 10;
   padding: 0;
   background: rgba(16, 20, 27, 0.86);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
@@ -116,6 +117,7 @@ section > article {
   border-radius: 10px;
   background: rgba(17, 21, 29, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -145,8 +147,12 @@ hgroup {
 
   iframe.spotify-iframe {
     width: 100%;
+    border: 0;
     border-radius: 12px;
     display: block;
+    background: transparent;
+    color-scheme: light;
+    overflow: hidden;
   }
 }
 
@@ -184,6 +190,7 @@ hgroup {
   height: 0;
   border-radius: 10px;
   overflow: hidden;
+  isolation: isolate;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 
