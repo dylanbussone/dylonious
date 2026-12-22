@@ -58,7 +58,7 @@
       type="image/webp"
     />
     <link rel="stylesheet" href="./pico.min.css" />
-    <link rel="stylesheet" href="./index.css?v=5" />
+    <link rel="stylesheet" href="./index.css?v=6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -280,50 +280,15 @@
 
       <!-- Video -->
       <section id="video" aria-label="Featured video">
-        <div
-          class="video-container"
-          data-youtube-id="ps4YC2kpfQY"
-          data-youtube-title="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
-        >
-          <button
-            type="button"
-            class="video-facade"
-            aria-label="Play video: A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
-          >
-            <picture>
-              <source
-                type="image/webp"
-                srcset="https://i.ytimg.com/vi_webp/ps4YC2kpfQY/maxresdefault.webp"
-              />
-              <img
-                src="https://i.ytimg.com/vi/ps4YC2kpfQY/maxresdefault.jpg"
-                alt="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
-                width="1280"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <span class="video-play" aria-hidden="true">
-              <svg viewBox="0 0 68 48" width="68" height="48">
-                <path
-                  class="video-play-bg"
-                  d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
-                />
-                <path d="M45 24 27 14v20z" fill="#fff" />
-              </svg>
-            </span>
-          </button>
-          <noscript>
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/ps4YC2kpfQY"
-              title="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </noscript>
+        <div class="video-container">
+          <iframe
+            src="https://www.youtube.com/embed/ps4YC2kpfQY?rel=0"
+            title="A groove for a rainy morning (Neo-Soul / Chillhop Guitar) — Dylonious"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
         </div>
       </section>
 
@@ -392,40 +357,6 @@
 
     <script>
       (() => {
-        const videoContainer = document.querySelector("[data-youtube-id]");
-        const facade = videoContainer?.querySelector(".video-facade");
-        if (videoContainer && facade) {
-          let warmed = false;
-          const warm = () => {
-            if (warmed) return;
-            warmed = true;
-            for (const href of [
-              "https://www.youtube-nocookie.com",
-              "https://www.google.com",
-            ]) {
-              const link = document.createElement("link");
-              link.rel = "preconnect";
-              link.href = href;
-              document.head.appendChild(link);
-            }
-          };
-          facade.addEventListener("pointerenter", warm, { once: true });
-          facade.addEventListener("focus", warm, { once: true });
-          facade.addEventListener("click", () => {
-            const id = videoContainer.dataset.youtubeId;
-            const title = videoContainer.dataset.youtubeTitle || "YouTube video";
-            const iframe = document.createElement("iframe");
-            iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-            iframe.title = title;
-            iframe.allow =
-              "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            iframe.referrerPolicy = "strict-origin-when-cross-origin";
-            iframe.allowFullscreen = true;
-            videoContainer.replaceChildren(iframe);
-            iframe.focus();
-          });
-        }
-
         const link = document.getElementById("contact-link");
         if (link) {
           const decode = () =>
